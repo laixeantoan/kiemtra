@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bài kiểm tra ngẫu nhiên</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f5f5f5;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      max-width: 360px;
+      width: 90%;
+      text-align: center;
+    }
+    h1 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+    p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 8px;
+    }
+    .small {
+      font-size: 12px;
+      color: #888;
+    }
+  </style>
+
+  <script>
+    // 4 link Google Form (dạng /viewform)
+    const forms = [
+      'https://docs.google.com/forms/d/10c-HevxhyhDQCydazUDWcxh2KdvVipFTC7Pr8NIUjTk/viewform',
+      'https://docs.google.com/forms/d/1o9DEldcS8Y2KJTpmM4WXUJovDYZFJILULeGRoB6rM_8/viewform',
+      'https://docs.google.com/forms/d/10ES0BNU22MeiuXbtLyOgTAqbny3OrDmQQ6CzEQYfoE0/viewform',
+      'https://docs.google.com/forms/d/1BOIcY8t12HYvyImIf1bOdY-J5IAehzZTHRQDfEPy67E/viewform'
+    ];
+
+    function redirectToRandomForm() {
+      const i = Math.floor(Math.random() * forms.length);
+      const target = forms[i];
+      window.location.href = target;
+    }
+
+    // Tự động chuyển sau 0.5 giây (500ms)
+    window.onload = function () {
+      setTimeout(redirectToRandomForm, 500);
+    };
+  </script>
+</head>
+<body>
+  <div class="card">
+    <h1>Đang chuyển đến bài kiểm tra...</h1>
+    <p>Vui lòng chờ trong giây lát.</p>
+    <p class="small">Nếu không tự chuyển, hãy tải lại trang.</p>
+  </div>
+</body>
+</html>
